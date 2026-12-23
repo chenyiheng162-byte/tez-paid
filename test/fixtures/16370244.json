@@ -1,0 +1,21 @@
+[
+ {
+  "hash": "onqbFZEDkm8mQeZiT1HSJ6kt9srL9WVt3CtAicxYAVAsSxAX4RT",
+  "contents": [
+   {
+    "kind": "transaction",
+    "source": "tz1ZzSmVcnVaWNZKJradtrDnjSjzTp6qjTEW",
+    "amount": "12000000",
+    "destination": "tz1ZzSmVcnVaWNZKJradtrDnjSjzTp6qjTEW",
+    "parameters": {
+     "entrypoint": "stake"
+    },
+    "metadata": {
+     "operation_result": {
+      "status": "applied"
+     }
+    }
+   }
+  ]
+ }
+]

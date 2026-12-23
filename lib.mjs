@@ -1,4 +1,5 @@
 // Read incoming tez payments from a Tezos node. No dependencies, no wallet, no indexer.
+import { createHash } from 'node:crypto';
 
 export const FINAL_DEPTH = 2; // Tenderbake: a block is final once two blocks sit on top of it
 
@@ -14,10 +15,23 @@ export function fromMutez(mutez) {
   return `${s.slice(0, -6)}.${s.slice(-6)}`.replace(/\.?0+$/, '');
 }
 
+const BASE58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const sha256 = (b) => createHash('sha256').update(b).digest();
+
+/** Checks the checksum built into every address, so a typo is caught instead of waited on forever. */
+export function isAddress(text) {
+  if (typeof text !== 'string' || !/^(tz[1-5]|KT1)[1-9A-HJ-NP-Za-km-z]{33}$/.test(text)) return false;
+  let n = 0n;
+  for (const ch of text) n = n * 58n + BigInt(BASE58.indexOf(ch));
+  const bytes = Buffer.from(n.toString(16).padStart(54, '0'), 'hex'); // 3 prefix + 20 hash + 4 checksum
+  return bytes.length === 27 && sha256(sha256(bytes.subarray(0, 23))).subarray(0, 4).equals(bytes.subarray(23));
+}
+
 /**
  * Every transaction with a non-zero amount in one block's manager operations
  * (GET /chains/main/blocks/<block>/operations/3), including the ones contracts send.
- * `applied` is false for anything that did not move money.
+ * `applied` is false for anything that did not succeed. Transfers from an address to itself are
+ * left out: nobody was paid, and staking your own tez is written this way.
  */
 export function transfers(operations) {
   const out = [];
@@ -35,7 +49,7 @@ export function transfers(operations) {
     }
     function push(t, applied, internal, index) {
       const mutez = BigInt(t.amount);
-      if (mutez > 0n) out.push({ hash: op.hash, index, from: t.source, to: t.destination, mutez, applied, internal });
+      if (mutez > 0n && t.source !== t.destination) out.push({ hash: op.hash, index, from: t.source, to: t.destination, mutez, applied, internal });
     }
   }
   return out;

@@ -2,7 +2,7 @@
 // node watch.mjs <address> <tez> [--from LEVEL] [--to LEVEL] [--rpc URL]
 // Exits 0 when final transfers to <address> add up to <tez>. Exits 1 on error or when --to is reached first.
 import { parseArgs } from 'node:util';
-import { rpc, finalBlocks, toMutez, fromMutez } from './lib.mjs';
+import { rpc, finalBlocks, toMutez, fromMutez, isAddress } from './lib.mjs';
 
 const { values: o, positionals: [address, tez] } = parseArgs({
   allowPositionals: true,
@@ -14,11 +14,13 @@ const level = (v) => {
   return Number(v);
 };
 try {
-  if (!/^(tz[1-4]|KT1)[1-9A-HJ-NP-Za-km-z]{33}$/.test(address ?? '')) throw new Error('Usage: node watch.mjs <address> <tez> [--from LEVEL] [--to LEVEL] [--rpc URL]');
+  if (!address || !tez) throw new Error('Usage: node watch.mjs <address> <tez> [--from LEVEL] [--to LEVEL] [--rpc URL]');
+  if (!isAddress(address)) throw new Error(`Not a valid Tezos address, check for a typo: ${address}`);
   const due = toMutez(tez);
   if (due === 0n) throw new Error('The amount must be more than zero');
-  let paid = 0n;
+  let paid = 0n, started = false;
   for await (const b of finalBlocks(rpc(o.rpc), { from: level(o.from), to: level(o.to) })) {
+    if (!started) { started = true; console.log(`Reading from block ${b.level}. To start over later: --from ${b.level}`); }
     for (const t of b.transfers) {
       if (t.to !== address) continue;
       const how = t.internal ? 'sent by a contract' : 'direct';

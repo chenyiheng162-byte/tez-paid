@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { transfers, toMutez, fromMutez, finalBlocks, rpc } from '../lib.mjs';
+import { transfers, toMutez, fromMutez, finalBlocks, rpc, isAddress } from '../lib.mjs';
 
 const block = (n) => JSON.parse(readFileSync(new URL(`fixtures/${n}.json`, import.meta.url)));
 const sum = (ts, to) => ts.filter((t) => t.applied && t.to === to).reduce((a, t) => a + t.mutez, 0n);
@@ -27,6 +27,21 @@ test('mainnet 16371664: a marketplace contract pays the seller through internal 
 test('mainnet 16370577: a backtracked transfer shows an amount but moved nothing', () => {
   const t = transfers(block(16370577)).find((x) => x.mutez === 84795019n);
   assert.equal(t.applied, false);
+});
+
+test('mainnet 16370244: staking your own 12 tez is not a payment to yourself', () => {
+  const [op] = block(16370244);
+  assert.deepEqual([op.contents[0].amount, op.contents[0].metadata.operation_result.status], ['12000000', 'applied']);
+  assert.deepEqual(transfers([op]), []);
+});
+
+test('an address with a typo is refused', () => {
+  const good = ['tz1hGGhfCvHya1aehdFe8mDbXdogwz8BrwN9', 'tz3cC4osV2bznw37zNMyN9LruwBTTX43qHen', 'KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t'];
+  for (const a of good) {
+    assert.ok(isAddress(a));
+    for (let i = 3; i < a.length; i++) assert.ok(!isAddress(a.slice(0, i) + (a[i] === 'x' ? 'y' : 'x') + a.slice(i + 1)));
+  }
+  for (const bad of [undefined, '', good[0].slice(0, -1), `${good[0]}1`]) assert.ok(!isAddress(bad));
 });
 
 const tx = (status, internal) => [{ hash: 'o', contents: [{ kind: 'transaction', source: 'a', destination: 'b', amount: '5',
