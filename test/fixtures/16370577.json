@@ -1,0 +1,203 @@
+[
+ {
+  "hash": "opJrSC4QPMTKBonguvGS6ehhRt87WEvfHquAXjvr5Vev3XtkvSk",
+  "contents": [
+   {
+    "kind": "transaction",
+    "source": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "amount": "84795019",
+    "destination": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+    "metadata": {
+     "operation_result": {
+      "status": "backtracked"
+     },
+     "internal_operation_results": [
+      {
+       "kind": "transaction",
+       "source": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "amount": "0",
+       "destination": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "amount": "0",
+       "destination": "KT1PWx2mnDueood7fEmfbBDKx1D9BAnnXitn",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1PWx2mnDueood7fEmfbBDKx1D9BAnnXitn",
+       "amount": "0",
+       "destination": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "amount": "0",
+       "destination": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+       "amount": "0",
+       "destination": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "amount": "0",
+       "destination": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "amount": "0",
+       "destination": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1PmRCdyJEXKGmH9ewFKRFv2z94kWiWN42t",
+       "amount": "0",
+       "destination": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+       "result": {
+        "status": "backtracked"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "kind": "transaction",
+    "source": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "amount": "0",
+    "destination": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+    "metadata": {
+     "operation_result": {
+      "status": "backtracked"
+     }
+    }
+   },
+   {
+    "kind": "transaction",
+    "source": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "amount": "0",
+    "destination": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+    "metadata": {
+     "operation_result": {
+      "status": "backtracked"
+     },
+     "internal_operation_results": [
+      {
+       "kind": "transaction",
+       "source": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "amount": "0",
+       "destination": "KT1LN4LPSqTMS7Sd2CJw4bbDGRkMv2t68Fy9",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "amount": "0",
+       "destination": "KT1LN4LPSqTMS7Sd2CJw4bbDGRkMv2t68Fy9",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1LN4LPSqTMS7Sd2CJw4bbDGRkMv2t68Fy9",
+       "amount": "0",
+       "destination": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "amount": "0",
+       "destination": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1XnTn74bUtxHfDtBmm2bGZAQfhPbvKWR8o",
+       "amount": "0",
+       "destination": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "result": {
+        "status": "backtracked"
+       }
+      },
+      {
+       "kind": "transaction",
+       "source": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "amount": "0",
+       "destination": "KT1DrmeTCcWa3ffXMYHp3QsqVF5D4sgBfisM",
+       "result": {
+        "status": "failed"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "kind": "transaction",
+    "source": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "amount": "0",
+    "destination": "KT1WxgZ1ZSfMgmsSDDcUn8Xn577HwnQ7e1Lb",
+    "metadata": {
+     "operation_result": {
+      "status": "skipped"
+     }
+    }
+   },
+   {
+    "kind": "transaction",
+    "source": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "amount": "203710",
+    "destination": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "metadata": {
+     "operation_result": {
+      "status": "skipped"
+     }
+    }
+   },
+   {
+    "kind": "transaction",
+    "source": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "amount": "342471116",
+    "destination": "tz1dgVeTDwo5G9w9Ky6AUJGurTvDb1NNE5UK",
+    "metadata": {
+     "operation_result": {
+      "status": "skipped"
+     }
+    }
+   }
+  ]
+ }
+]
