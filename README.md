@@ -9,7 +9,7 @@ The obvious answer is to read new blocks and look for a transaction to your addr
 | Sent directly, visible at the top level of an operation | 151 | 57 |
 | Sent by a smart contract, inside another operation's receipt | 282 | 242 |
 
-So 65% of the transfers in that hour were not where a simple reader looks. Marketplace sales are a typical case. If all your customers pay from an ordinary wallet, your share will be much lower. One hour is also a small sample, so run `node survey.mjs 600` for a fresh count (it took us under 10 minutes on one node, and over half an hour on another that was limiting requests). The TzKT indexer gives the same four numbers for the same blocks. Transfers from an address to itself are left out.
+So 65% of the transfers in that hour were not where a simple reader looks. Marketplace sales are a typical case: 132 of those 282 transfers were sent by one objkt marketplace contract, which splits a sale into several small transfers. So this counts transfers, not orders or money. If all your customers pay from an ordinary wallet, your share will be much lower. One hour is also a small sample, so run `node survey.mjs 600` for a fresh count (it took us under 10 minutes on one node, and over half an hour on another that was limiting requests). The TzKT indexer gives the same four numbers for the same blocks. Transfers from an address to itself are left out.
 
 This tutorial walks through a payment checker of about 125 lines. It needs Node.js 20 or newer and nothing else: no packages, no wallet, no secret key, no API account.
 
