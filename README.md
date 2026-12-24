@@ -15,6 +15,11 @@ This tutorial walks through a payment checker of about 125 lines. It needs Node.
 
 ## Try it first
 
+```
+git clone https://github.com/chenyiheng162-byte/tez-paid
+cd tez-paid
+```
+
 This replays a real art sale. The buyer sent 222 tez to a marketplace contract, and the contract paid the seller in two parts.
 
 ```
@@ -114,3 +119,5 @@ The chain counts in mutez: 1 tez is 1,000,000 mutez, and amounts arrive as text.
 Tested on 23 December 2026 with Node.js 26 against mainnet, reading past blocks. Older Node.js versions were not tested. We did not send a payment ourselves.
 
 Built with help from an AI coding assistant. MIT licence.
+
+Related: [Check a Tezos baker before you stake](https://github.com/chenyiheng162-byte/tezos-baker-check/blob/main/TUTORIAL.md).
